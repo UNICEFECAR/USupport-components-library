@@ -4,9 +4,7 @@ import classNames from "classnames";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { Modal } from "../../modals/Modal";
-import { VideoPlayer } from "../VideoPlayer";
-
+import { TutorialVideoModal } from "./TutorialVideoModal";
 import { useGetTutorial } from "./useGetTutorial";
 
 import "./tutorial-video.scss";
@@ -57,7 +55,6 @@ const TutorialVideoContent = ({
       lng: language,
       defaultValue: t("label", { lng: language }),
     });
-  const closeLabel = t("close", { lng: language });
   const [isOpen, setIsOpen] = useState(false);
   const closeModal = () => {
     setIsOpen(false);
@@ -88,31 +85,28 @@ const TutorialVideoContent = ({
       <button
         type="button"
         className={classNames("tutorial-video__trigger", classes)}
+        aria-label={buttonLabel}
         aria-haspopup="dialog"
         onClick={() => setIsOpen(true)}
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" />
-          <path d="m10 8 6 4-6 4Z" />
-        </svg>
-        {buttonLabel}
+        <span className="tutorial-video__question" aria-hidden="true">
+          ?
+        </span>
+        <span className="tutorial-video__label" aria-hidden="true">
+          <span>{buttonLabel}</span>
+        </span>
       </button>
       {isOpen && (
-        <Modal
-          isOpen
-          closeModal={closeModal}
-          heading={buttonLabel}
-          ctaLabel={closeLabel}
-          ctaHandleClick={closeModal}
-        >
-          <VideoPlayer
-            key={video.hls_url}
-            url={video.hls_url}
-            title={buttonLabel}
-            hasCookies={false}
-            autoplay
-          />
-        </Modal>
+        <TutorialVideoModal
+          title={buttonLabel}
+          url={video.hls_url}
+          closeLabel={t("close", { lng: language })}
+          doneLabel={t("done", { lng: language })}
+          playLabel={t("play", { lng: language })}
+          badgeLabel={t("wellbeing", { lng: language })}
+          coverText={t("cover", { lng: language })}
+          onClose={closeModal}
+        />
       )}
     </>
   );

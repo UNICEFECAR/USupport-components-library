@@ -347,9 +347,9 @@ export const Navbar = ({
           }`}
           color={
             theme === "light"
-              ? "#20809E"
+              ? "#6A4FFB"
               : theme === "dark"
-                ? "#FDDA0D"
+                ? "#8C90EB"
                 : "#ffff00"
           }
         />
@@ -514,8 +514,10 @@ export const Navbar = ({
               <NavLink
                 target={isInConsultation ? "_blank" : "_self"}
                 to={url}
+                state={page.navigationState}
                 className={({ isActive }) =>
-                  "nav__item" + (isActive ? " nav__item--current" : "")
+                  "nav__item" +
+                  (isActive && !page.navigationState ? " nav__item--current" : "")
                 }
                 onClick={() => handleNavbarLinkClick(page)}
                 end={page.exact ? page.exact : false}
@@ -672,7 +674,7 @@ export const Navbar = ({
                     classes="nav__item__icon"
                     color={theme === "light" ? "#6989A4" : "#ffffff"}
                   />
-                  <p>{page.name}</p>
+                  <p data-intro-guide={page.guideTarget}>{page.name}</p>
                 </div>
                 {/* <Icon
                   name={IS_RTL ? "arrow-chevron-back" : "arrow-chevron-forward"}
@@ -904,6 +906,7 @@ export const Navbar = ({
           >
             <p
               className="text nav__current-language"
+              data-intro-guide={renderIn === "client" ? "profile" : undefined}
               style={{ color: getLanguageTriggerColor() }}
             >
               {currentLanguageCode}
@@ -1073,7 +1076,10 @@ export const Navbar = ({
   );
 
   const profileContainer = (
-    <div className="nav__profile">
+    <div
+      className="nav__profile"
+      data-intro-guide={renderIn === "client" && width >= 1050 ? "profile" : undefined}
+    >
       {width >= 1050 && showNotifications && notificationIcon}
       {showProfilePicture && (
         <img
@@ -1224,6 +1230,7 @@ export const Navbar = ({
       .map((group) => {
         // Filter out pages that are already in main navigation
         const filteredPages = group.pages?.filter((page) => {
+          if (page.navigationState) return true;
           const pageUrl = page.url.split("?")[0]; // Remove query params for comparison
           return !mainPageUrls.some((mainUrl) => {
             const mainUrlClean = mainUrl.split("?")[0];
@@ -1371,9 +1378,12 @@ export const Navbar = ({
                   key={page.url}
                   target={isInConsultation ? "_blank" : "_self"}
                   to={url}
+                  state={page.navigationState}
                   className={({ isActive }) =>
                     "nav__profile-dropdown-item" +
-                    (isActive ? " nav__profile-dropdown-item--active" : "")
+                    (isActive && !page.navigationState
+                      ? " nav__profile-dropdown-item--active"
+                      : "")
                   }
                   onClick={() => {
                     setProfileDropdownShown(false);
@@ -1474,7 +1484,11 @@ export const Navbar = ({
             }
           }}
         />
-        <div className="nav__clickable-area" onClick={toggleNavbar}>
+        <div
+          className="nav__clickable-area"
+          data-intro-guide={renderIn === "client" && width < 1050 ? "profile" : undefined}
+          onClick={toggleNavbar}
+        >
           <Icon
             classes={`nav__toggler ${IS_RTL ? "nav__toggler--rtl" : ""}`}
             name={isNavbarExpanded ? "close-x" : "navbar-burger"}

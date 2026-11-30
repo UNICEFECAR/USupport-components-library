@@ -1175,19 +1175,14 @@
     }
 
     &:hover p {
-      @include themifyCustom(
-        $themes,
-        "color",
-        "color_primary_20809e",
-        "color_yellow_fdda0d"
-      );
+      @include themify($themes, "color", "color_6a4ffb_8c90eb");
       &::after {
         width: 100%;
       }
     }
 
     &__yellow-text {
-      @include themify($themes, "color", "color_yellow_fdda0d");
+      @include themify($themes, "color", "color_6a4ffb_8c90eb");
     }
   }
 

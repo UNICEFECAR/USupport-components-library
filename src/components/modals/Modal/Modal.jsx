@@ -23,6 +23,7 @@ export const Modal = ({
   closeModal = () => {},
   classes,
   heading,
+  contentLabel = "Base Modal",
   text,
   ctaLabel,
   ctaHandleClick,
@@ -74,7 +75,7 @@ export const Modal = ({
         removeTopPadding && "base-modal--no-top-padding",
         classNames(classes),
       ].join(" ")}
-      contentLabel="Base Modal"
+      contentLabel={contentLabel}
       appElement={document.getElementById("root")}
     >
       {topHeaderComponent && (
@@ -210,6 +211,9 @@ Modal.propTypes = {
    * heading of the modal
    * */
   heading: PropTypes.string,
+
+  /** Accessible name for the dialog. */
+  contentLabel: PropTypes.string,
 
   /**
    * Text to be displayed in the modal
