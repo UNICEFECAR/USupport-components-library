@@ -548,7 +548,7 @@ export const Navbar = ({
                       color={theme === "light" ? "#20809e" : "#ffffff"}
                     />
                   )}
-                  <p>{page.name}</p>
+                  <p data-intro-guide={page.guideTarget}>{page.name}</p>
                 </div>
               </NavLink>
             ),
@@ -910,7 +910,10 @@ export const Navbar = ({
   const renderProfileContainerDesktop = () => {
     if (width >= 1050 && showProfile) {
       return (
-        <div className="nav__profile-wrapper">
+        <div
+          className="nav__profile-wrapper"
+          data-intro-guide={renderIn === "provider" ? "profile" : undefined}
+        >
           <div
             className={[
               "nav__globe",
@@ -1504,7 +1507,11 @@ export const Navbar = ({
         />
         <div
           className="nav__clickable-area"
-          data-intro-guide={renderIn === "client" && width < 1050 ? "profile" : undefined}
+          data-intro-guide={
+            (renderIn === "client" || renderIn === "provider") && width < 1050
+              ? "profile"
+              : undefined
+          }
           onClick={toggleNavbar}
         >
           <Icon
