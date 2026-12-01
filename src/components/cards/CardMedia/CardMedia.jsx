@@ -118,14 +118,15 @@ export const CardMedia = ({
 
   return (
     <Box
-      classes={[
-        `card-media card-media--${type} card-media--${size} ${
-          isRead ? " card-media--read" : ""
-        }`,
-        IS_RTL ? " card-media--rtl" : "",
-        " card-media--full-description",
-        classNames(classes),
-      ].join("")}
+      classes={classNames(
+        "card-media",
+        `card-media--${type}`,
+        `card-media--${size}`,
+        isRead && "card-media--read",
+        IS_RTL && "card-media--rtl",
+        "card-media--full-description",
+        classes,
+      )}
       {...props}
       style={whiteBackgroundStyle}
       onClick={onClick}

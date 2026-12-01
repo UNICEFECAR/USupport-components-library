@@ -2,43 +2,71 @@
 
 .tutorial-video {
   &__trigger {
-    display: flex;
-    width: fit-content;
-    margin: 0;
+    --tutorial-trigger-size: 3.6rem;
+    --tutorial-trigger-inner-size: calc(var(--tutorial-trigger-size) - 0.2rem);
+
+    display: inline-grid;
+    grid-template-columns: var(--tutorial-trigger-inner-size) minmax(0, 0fr);
     align-items: center;
-    gap: 0.6rem;
-    min-height: 3.6rem;
-    padding: 0.6rem 0;
-    border: 0;
+    vertical-align: middle;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    block-size: var(--tutorial-trigger-size);
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border: 0.1rem solid currentColor;
+    border-radius: 10rem;
     background: transparent;
-    font-family: inherit;
+    font: inherit;
     font-size: 1.3rem;
     text-align: start;
     cursor: pointer;
-    text-underline-offset: 0.4rem;
-    @include themify($themes, "color", "color_66768d_c1d7e0");
+    transition: grid-template-columns 180ms ease;
+    @include themify($themes, "color", "color_6a4ffb_8c90eb");
 
-    svg {
-      width: 1.5rem;
-      height: 1.5rem;
-      flex-shrink: 0;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
+    &:focus-visible {
+      outline: 0.2rem solid currentColor;
+      outline-offset: 0.2rem;
+      grid-template-columns: var(--tutorial-trigger-inner-size) minmax(0, 1fr);
     }
 
-    &:hover,
-    &:focus-visible {
-      text-decoration: underline;
-      @include themify($themes, "color", "color_6a4ffb_8c90eb");
+    @media (hover: hover) {
+      &:hover {
+        grid-template-columns: var(--tutorial-trigger-inner-size) minmax(0, 1fr);
+      }
     }
 
     @media (pointer: coarse) {
-      min-height: 4.4rem;
+      --tutorial-trigger-size: 4.4rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
-  &__modal {
-    max-width: 80rem;
+  &__question {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    transform: translateY(1px);
+  }
+
+  &__label {
+    min-width: 0;
+    overflow: hidden;
+
+    > span {
+      display: block;
+      padding-inline-end: 1.2rem;
+      white-space: nowrap;
+    }
   }
 }

@@ -7,6 +7,11 @@ async function getClientData() {
   return response;
 }
 
+async function updateClientHasSeenInitialGuide() {
+  const response = await http.patch(`${API_ENDPOINT}/initial-guide-seen`);
+  return response;
+}
+
 async function getClientDataById(id) {
   const response = await http.get(`${API_ENDPOINT}/by-id?clientId=${id}`);
   return response;
@@ -420,6 +425,7 @@ async function getOrganizationSpecializations() {
 const exportedFunctions = {
   addMoodTrack,
   getClientData,
+  updateClientHasSeenInitialGuide,
   getClientDataById,
   updateClientData,
   deleteClientProfile,

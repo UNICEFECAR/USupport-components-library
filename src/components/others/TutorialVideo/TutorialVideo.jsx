@@ -1,27 +1,30 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
+import classNames from "classnames";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Modal } from "../../modals/Modal";
-import { VideoPlayer } from "../VideoPlayer";
+
+import { TutorialVideoModal } from "./TutorialVideoModal";
 import { useGetTutorial } from "./useGetTutorial";
 
 import "./tutorial-video.scss";
 
 /**
- * CMS-backed tutorial help. The host supplies its QueryClient and i18n instance.
- * Labels live in blocks.tutorial-video, with a generic label for new keys.
- * Remount the content when its identity changes so an open video cannot
- * carry over to another tutorial, platform, or language.
+ * TutorialVideo
+ *
+ * Shows a help button when a playable CMS tutorial is available.
+ *
+ * @return {jsx}
  */
 export const TutorialVideo = ({
   tutorialKey,
   language,
   queryClient,
+  isEnabled,
   platform = "client",
   ...props
 }) => {
-  if (localStorage.getItem("country") !== "AM") return null;
+  if (!isEnabled) return null;
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -52,7 +55,6 @@ const TutorialVideoContent = ({
       lng: language,
       defaultValue: t("label", { lng: language }),
     });
-  const closeLabel = t("close", { lng: language });
   const [isOpen, setIsOpen] = useState(false);
   const closeModal = () => {
     setIsOpen(false);
@@ -82,35 +84,29 @@ const TutorialVideoContent = ({
     <>
       <button
         type="button"
-        className={["tutorial-video__trigger", classes]
-          .filter(Boolean)
-          .join(" ")}
+        className={classNames("tutorial-video__trigger", classes)}
+        aria-label={buttonLabel}
         aria-haspopup="dialog"
         onClick={() => setIsOpen(true)}
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" />
-          <path d="m10 8 6 4-6 4Z" />
-        </svg>
-        {buttonLabel}
+        <span className="tutorial-video__question" aria-hidden="true">
+          ?
+        </span>
+        <span className="tutorial-video__label" aria-hidden="true">
+          <span>{buttonLabel}</span>
+        </span>
       </button>
       {isOpen && (
-        <Modal
-          isOpen
-          closeModal={closeModal}
-          heading={buttonLabel}
-          classes="tutorial-video__modal"
-          ctaLabel={closeLabel}
-          ctaHandleClick={closeModal}
-        >
-          <VideoPlayer
-            key={video.hls_url}
-            url={video.hls_url}
-            title={buttonLabel}
-            hasCookies={false}
-            autoplay
-          />
-        </Modal>
+        <TutorialVideoModal
+          title={buttonLabel}
+          url={video.hls_url}
+          closeLabel={t("close", { lng: language })}
+          doneLabel={t("done", { lng: language })}
+          playLabel={t("play", { lng: language })}
+          badgeLabel={t("wellbeing", { lng: language })}
+          coverText={t("cover", { lng: language })}
+          onClose={closeModal}
+        />
       )}
     </>
   );
@@ -128,6 +124,7 @@ const tutorialVideoPropTypes = {
 
 TutorialVideo.propTypes = {
   ...tutorialVideoPropTypes,
+  isEnabled: PropTypes.bool.isRequired,
   queryClient: PropTypes.object.isRequired,
 };
 TutorialVideoContent.propTypes = tutorialVideoPropTypes;
