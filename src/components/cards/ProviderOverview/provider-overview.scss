@@ -123,13 +123,19 @@
     gap: $spacing_1_2;
 
     & .button {
-      flex: 1 1 0;
       // .button--md's 16.8rem minimum puts two buttons wider than the card.
       min-width: 0;
+      width: 100%;
     }
 
     @media screen and (min-width: $screen-lg) {
       flex-direction: row;
+
+      & .button {
+        // Equal-width only in a row: flex-basis 0 on a column collapses height.
+        flex: 1 1 0;
+        width: auto;
+      }
     }
   }
 

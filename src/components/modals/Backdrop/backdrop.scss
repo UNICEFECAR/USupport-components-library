@@ -155,6 +155,7 @@
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   margin: 0;
   padding-inline: $spacing_1_6;
   padding-bottom: $spacing_2_4;
@@ -177,6 +178,9 @@
   & > .button {
     flex: 1 1 0;
     min-width: 0;
+    // .button--full-width caps at 54rem, which leaves a single CTA
+    // left-aligned once the backdrop is wider than that.
+    max-width: none;
   }
 
   & > .button {

@@ -18,10 +18,16 @@ async function getAllChatData(providerDetailId, clientDetailId) {
   return response;
 }
 
+async function markChatRead(payload) {
+  const response = await http.put(`${API_ENDPOINT}/read`, payload);
+  return response;
+}
+
 const exportedFunctions = {
   getChatData,
   sendMessage,
   getAllChatData,
+  markChatRead,
 };
 
 export default exportedFunctions;
